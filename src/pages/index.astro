@@ -171,7 +171,12 @@
         background-image:
           linear-gradient(to right, rgba(199, 198, 203, 0.25) 1px, transparent 1px),
           linear-gradient(to bottom, rgba(199, 198, 203, 0.25) 1px, transparent 1px);
-        background-size: 48px 48px;
+        background-size: 32px 32px;
+      }
+      @media (min-width: 768px) {
+        .arch-grid-bg {
+          background-size: 48px 48px;
+        }
       }
     </style>
 	</head>
@@ -179,13 +184,13 @@
     <div class="min-h-screen flex flex-col">
       <!-- Top Navigation -->
       <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-        <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin h-14 md:h-16 flex items-center justify-between gap-gutter-sm md:gap-gutter-md">
           <a
             href="#inicio"
-            class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            class="inline-flex items-center gap-gutter-xs md:gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
-            <span class="w-2.5 h-2.5 rounded-sm bg-light-primary" aria-hidden="true"></span>
-            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+            <span class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-sm bg-light-primary" aria-hidden="true"></span>
+            <span class="font-label text-label-md md:text-label-lg text-light-on-surface" data-design-text-token="label-lg">
               armando.ruiz
             </span>
           </a>
@@ -223,7 +228,7 @@
             </a>
           </nav>
 
-          <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs md:gap-gutter-sm">
             <!-- COMPONENT: button-secondary -->
             <a
               href="https://github.com/arielrz-dev"
@@ -232,21 +237,50 @@
               data-component-id="button-secondary"
               data-component-type="button"
               data-component-variant="secondary"
-              class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
+              class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 md:px-gutter-md md:py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
             >
               <span class="font-body text-label-lg" data-design-text-token="label-lg">GitHub</span>
               <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">
                 arrow_outward
               </span>
             </a>
+
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label="Abrir navegación"
+              aria-expanded="false"
+              aria-controls="mobile-nav"
+              data-component-id="button-icon"
+              data-component-type="button"
+              data-component-variant="icon"
+              class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
+            >
+              <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
           </div>
         </div>
+
+        <!-- Collapsible Mobile Nav -->
+        <nav
+          id="mobile-nav"
+          aria-label="Navegación móvil"
+          class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+        >
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="#experiencia" class="py-2 font-body text-body-md text-light-on-surface">Experiencia laboral</a>
+            <a href="#proyectos" class="py-2 font-body text-body-md text-light-on-surface">Proyectos</a>
+            <a href="#arquitectura" class="py-2 font-body text-body-md text-light-on-surface">Stack técnico</a>
+            <a href="#formacion" class="py-2 font-body text-body-md text-light-on-surface">Formación</a>
+            <a href="#contacto" class="py-2 font-body text-body-md text-light-on-surface">Contacto</a>
+          </div>
+        </nav>
       </header>
 
       <main class="flex-1">
         <!-- Hero Section -->
         <section id="inicio" class="arch-grid-bg border-b border-light-outline-variant">
-          <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-16 md:py-24">
+          <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-24">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
               <!-- Left Column: Identity & Primary Actions -->
               <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
@@ -286,7 +320,7 @@
                   >
                     Armando Ruiz
                   </h1>
-                  <p class="font-headline text-headline-md text-light-on-surface-variant text-balance">
+                  <p class="font-headline text-title-lg md:text-headline-md text-light-on-surface-variant text-balance">
                     Desarrollador Backend · Java, Spring Boot &amp; Python.
                   </p>
                 </div>
@@ -297,13 +331,13 @@
                   data-component-type="typography"
                   data-component-variant="body"
                   data-design-text-token="body-lg"
-                  class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty"
+                  class="font-body text-body-md md:text-body-lg text-light-on-surface-variant max-w-prose text-pretty"
                 >
                   Construyo APIs REST y aplicaciones de escritorio enfocadas en resolver problemas reales de negocio,
                   con código mantenible, pruebas y trabajo ágil en equipos Scrum.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md pt-gutter-xs">
                   <!-- COMPONENT: button-with-icon -->
                   <button
                     id="copy-email-hero"
@@ -311,7 +345,7 @@
                     data-component-type="button"
                     data-component-variant="with-icon"
                     type="button"
-                    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
                   >
                     <span class="material-symbols-outlined text-title-lg" aria-hidden="true">content_copy</span>
                     <span id="copy-email-hero-text" class="font-body text-label-lg" data-design-text-token="label-lg">
@@ -327,7 +361,7 @@
                     data-component-id="button-secondary"
                     data-component-type="button"
                     data-component-variant="secondary"
-                    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
                   >
                     <span class="font-body text-label-lg" data-design-text-token="label-lg">Explorar LinkedIn</span>
                     <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">
@@ -825,7 +859,7 @@
                   data-component-type="button"
                   data-component-variant="primary"
                   type="button"
-                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0"
+                  class="w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0"
                 >
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
                   <span id="copy-email-footer-text" class="font-body text-label-lg" data-design-text-token="label-lg">
@@ -922,6 +956,27 @@
     </div>
 
     <script>
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      const menuIcon = document.getElementById('mobile-menu-icon');
+
+      if (menuBtn && mobileNav && menuIcon) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileNav.classList.contains('hidden');
+          mobileNav.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          menuIcon.textContent = isHidden ? 'close' : 'menu';
+        });
+
+        mobileNav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileNav.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuIcon.textContent = 'menu';
+          });
+        });
+      }
+
       const toggleBtn = document.getElementById('toggle-germinar-details');
       const detailsPanel = document.getElementById('germinar-details');
       const toggleLabel = document.getElementById('toggle-germinar-label');
